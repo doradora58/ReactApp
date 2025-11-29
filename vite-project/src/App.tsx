@@ -1,35 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.tsx
+import Main from './components/Main'
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Aside from './components/Aside';
+import Nav from './components/Nav';
+import Notification from './components/Notification';
+import './App.css';
+
+// CSSのインポートは不要なので、ここでは省略します。
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  // 渡すデータを定義
+  const headerTitle = "シンプルなWebApp";
+  const footerInfo = "Copyright 2024 (c) React Vite Sample";
+  const sectionNumber = 3;
   return (
+    // レイアウト調整のための外枠（CSSなしでも縦に並ぶようになります）
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      {/* 1. Headerコンポーネント: ページの最上部に表示されます */}
+      <Header titleText={headerTitle} />
+      <Nav/>
+      {/* 2. Notification: Headerの直後に配置 */}
+      <Notification message="【重要】サーバーメンテナンスのお知らせ: 11月30日 午前2時〜4時" />
+      <div className="content-area">
+        {/* 2. mainタグ: HeaderとFooterの間、主要なコンテンツ領域です */}
+        <Main sectionNumber={sectionNumber} />
+        {/* 3. Aside (サイドバー) を追加 */}
+        <Aside heading="補足情報" />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      {/* 4. Footerコンポーネント: ページの最下部に表示されます */}
+      <Footer info={footerInfo} />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
