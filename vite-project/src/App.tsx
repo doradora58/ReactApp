@@ -13,7 +13,7 @@ function App() {
   // 渡すデータを定義
   const headerTitle = "シンプルなWebApp";
   const footerInfo = "Copyright 2024 (c) React Vite Sample";
-  const sectionNumber = 3;
+  const sectionNumber = 1;
   return (
     // レイアウト調整のための外枠（CSSなしでも縦に並ぶようになります）
     <>
